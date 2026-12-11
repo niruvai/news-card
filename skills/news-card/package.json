@@ -1,0 +1,17 @@
+{
+  "name": "news-card-skill",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Renderer for the news-card agent skill: turns a card JSON into a PNG news photo card.",
+  "license": "MIT",
+  "dependencies": {
+    "@fontsource/noto-sans": "^5.2.0",
+    "@fontsource/noto-sans-arabic": "^5.2.0",
+    "@fontsource/noto-sans-bengali": "^5.2.0",
+    "@fontsource/noto-sans-devanagari": "^5.2.0",
+    "@fontsource/noto-serif": "^5.3.1",
+    "@fontsource/noto-serif-bengali": "^5.3.1",
+    "playwright": "^1.50.0"
+  }
+}

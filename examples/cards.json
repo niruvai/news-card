@@ -1,0 +1,7 @@
+[
+  {"style":"breaking","size":"square","lang":"en","kicker":"BREAKING","headline":"Heavy rain floods *three districts*; schools closed for two days","subhead":"Officials say water levels are still rising along the river","image":"sample-photo.jpg","source":"Source: Sample Agency","date":"12 Dec 2026","out":"out/en-breaking-square.png"},
+  {"style":"standard","size":"portrait","lang":"bn","kicker":"জাতীয়","headline":"ভারী বৃষ্টিতে *তিন জেলা* প্লাবিত, দুই দিন স্কুল বন্ধ","subhead":"নদীর পানি এখনও বাড়ছে বলে জানিয়েছে কর্তৃপক্ষ","image":"sample-photo.jpg","source":"সূত্র: নমুনা সংস্থা","date":"১২ ডিসেম্বর ২০২৬","brand":{"name":"দিগন্ত ২৪","handle":"@diganta24"},"out":"out/bn-standard-portrait.png"},
+  {"style":"quote","size":"square","lang":"ar","quote":"سنعيد فتح المدارس *فور انحسار المياه*","speaker":"متحدث رسمي","speaker_role":"وزارة التعليم (مثال)","source":"المصدر: وكالة نموذجية","out":"out/ar-quote-square.png"},
+  {"style":"breaking","size":"story","lang":"hi","kicker":"ब्रेकिंग","headline":"भारी बारिश से *तीन जिलों* में बाढ़, दो दिन स्कूल बंद","source":"स्रोत: नमूना एजेंसी","out":"out/hi-breaking-story.png"},
+  {"style":"standard","size":"landscape","lang":"en","kicker":"WORLD","headline":"Flooding closes schools in three districts","image":"sample-photo.jpg","source":"Source: Sample Agency","out":"out/en-standard-landscape.png"}
+]
