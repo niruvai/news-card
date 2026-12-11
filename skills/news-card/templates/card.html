@@ -20,6 +20,7 @@
   :root {
     --primary: #c8102e;
     --accent: #ffd400;
+    --on-primary: #ffffff;
     --ink: #ffffff;
     --bg: #0d0f14;
     --w: 1080px;
@@ -49,11 +50,11 @@
 
   .kicker {
     display: inline-flex; align-items: center; gap: 14px;
-    background: var(--primary); color: #fff;
+    background: var(--primary); color: var(--on-primary);
     font-weight: 800; font-size: 30px; letter-spacing: .04em;
     padding: 10px 24px; border-radius: var(--radius); line-height: 1.3;
   }
-  .kicker .dot { width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+  .kicker .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--on-primary); }
 
   .headline { font-family: var(--font-head); font-weight: 800; line-height: 1.22; overflow-wrap: anywhere; }
   .headline mark { background: none; color: var(--accent); }
@@ -157,8 +158,8 @@
   html[data-theme="ticker"] .subhead .hl { background: rgba(0,0,0,.85); color: #fff; padding: 2px 18px; }
   html[data-theme="ticker"] .kicker { border-radius: 0; margin-bottom: 0 !important; font-size: 32px; }
   html[data-theme="ticker"] .standard .shade { background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.55) 100%); }
-  html[data-theme="ticker"] .footer { background: var(--primary); border-top: 6px solid var(--accent); }
-  html[data-theme="ticker"] .meta .handle { color: #fff; }
+  html[data-theme="ticker"] .footer { background: var(--primary); color: var(--on-primary); border-top: 6px solid var(--accent); }
+  html[data-theme="ticker"] .meta .handle { color: var(--on-primary); }
   html[data-theme="ticker"] .breaking .panel { background: #0b0b0b; }
 
   /* magazine: white card, serif headline */
@@ -183,11 +184,11 @@
   /* block: headline on a solid brand-color block */
   html[data-theme="block"] .standard .shade { background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,.4)); }
   html[data-theme="block"] .standard .body {
-    top: auto; max-height: 62%; background: var(--primary); padding: 40px 44px; justify-content: flex-start;
+    top: auto; max-height: 62%; background: var(--primary); color: var(--on-primary); padding: 40px 44px; justify-content: flex-start;
     border-radius: calc(min(var(--radius), 24px)); }
   html[data-theme="block"] .kicker { background: #000; }
   html[data-theme="block"] .headline mark { color: var(--accent); }
-  html[data-theme="block"] .breaking .panel { background: var(--primary); border-top: 10px solid #000; }
+  html[data-theme="block"] .breaking .panel { background: var(--primary); color: var(--on-primary); border-top: 10px solid #000; }
   html[data-theme="block"] .breaking .kicker { background: #000; }
   html[data-theme="block"] .quote .shade { background: color-mix(in srgb, var(--primary) 90%, #000); }
   html[data-theme="block"] .quote .mark { color: #fff; opacity: .9; }

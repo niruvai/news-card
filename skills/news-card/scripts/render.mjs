@@ -16,6 +16,17 @@ export const SIZES = {
   landscape: [1200, 675],   // X / LinkedIn / YouTube community (16:9)
 };
 const STYLES = ['standard', 'breaking', 'quote'];
+// Black or white text, whichever reads better on the given hex color.
+function onColor(hex) {
+  const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(hex || '');
+  if (!m) return '#ffffff';
+  let h = m[1]; if (h.length === 3) h = h.split('').map(c => c + c).join('');
+  const lin = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+  const [r, g, b] = [0, 2, 4].map(i => lin(parseInt(h.slice(i, i + 2), 16)));
+  const L = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return (1.05) / (L + 0.05) >= (L + 0.05) / 0.05 ? '#ffffff' : '#111111';
+}
+
 const RTL_LANGS = ['ar', 'fa', 'ur', 'he', 'ps', 'sd', 'ug', 'yi', 'ckb'];
 
 function parseArgs(argv) {
@@ -150,6 +161,7 @@ export async function renderCards(cards, { baseDir, profile, brandFile, out, nam
       const vars = [
         `--w:${w}px`, `--h:${h}px`,
         card.brand.primary && `--primary:${card.brand.primary}`,
+        `--on-primary:${onColor(card.brand.primary || '#c8102e')}`,
         card.brand.accent && `--accent:${card.brand.accent}`,
         `--font-head:${fonts.head.replace(/"/g, "'")}`,
         `--font-body:${fonts.body.replace(/"/g, "'")}`,
