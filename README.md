@@ -32,13 +32,15 @@ Each page or channel saves its own profile (brand, theme, font, layout), so ever
 
 <img src="docs/themes.png" width="100%">
 
-The first time you use it, the skill shows you these previews and asks how your page should look: theme, font, logo position, alignment, corners, and footer. It saves your answers and never asks again. Run several pages? Each one gets its own profile.
+No setup up front: paste a link and you get a card right away. Want your own look? Send your logo and the skill reads your brand colors from it, or say "show themes" to pick a theme, font and layout from live previews. It's saved per page, so you only do this once. Run several pages? Each one gets its own profile.
 
 Want something none of the themes show? Describe it or send a sample card. The skill writes custom CSS, or a whole template, just for your page.
 
 ## Features
 
-- **Saved page profiles:** brand + design per page/channel, set up once (`~/.news-card/profiles`)
+- **Zero setup:** first card right away, language detected from the story
+- **Brand colors from your logo:** no hex codes needed
+- **Saved page profiles:** brand + design per page/channel (`~/.news-card/profiles`)
 - **8 themes:** classic, minimal, ticker (TV news), magazine, block, cinematic, glass, neon
 - **Any font** from [fontsource.org](https://fontsource.org), installed automatically, e.g. Hind Siliguri, Baloo Da 2, Cairo, Playfair Display
 - **Layout options:** alignment, logo position, corner style, footer on/off
@@ -61,7 +63,7 @@ cp -r news-card/skills/news-card ~/.claude/skills/
 cd ~/.claude/skills/news-card && npm install && npx playwright install chromium
 ```
 
-Start a new session and ask: *"make a breaking news card for this link …"*. The first time, it walks you through setting up your page's design.
+Start a new session and ask: *"make a breaking news card for this link …"*. You get a card immediately. Send your logo any time to switch to your brand.
 
 **Other agents** (Codex, OpenCode, Pi): copy `skills/news-card` into your agent's skills folder and run the same `npm install`.
 

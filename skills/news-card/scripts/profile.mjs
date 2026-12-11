@@ -80,6 +80,16 @@ switch (cmd) {
     }, input);
     delete data.slug;
     if (input.brand?.logo) data.brand.logo = copyAsset(input.brand.logo, from, dir, 'logo');
+    // no colors given: take them from the logo
+    if (data.brand?.logo && !/^(https?:|data:)/i.test(data.brand.logo) && (!data.brand.primary || !data.brand.accent)) {
+      try {
+        const { logoColors } = await import('./colors.mjs');
+        const c = await logoColors(path.join(dir, data.brand.logo));
+        data.brand.primary ||= c.primary;
+        data.brand.accent ||= c.accent;
+        data.brand.colors_from_logo = true;
+      } catch (e) { console.error(`WARNING: could not read colors from the logo (${e.message})`); }
+    }
     if (input.custom_css) data.custom_css = copyAsset(input.custom_css, from, dir, 'custom');
     if (input.template) data.template = copyAsset(input.template, from, dir, 'template');
     data.updated = new Date().toISOString();

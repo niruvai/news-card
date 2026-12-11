@@ -114,6 +114,22 @@ async function launch() {
   throw new Error('No browser found. Run: npx playwright install chromium  (or set CHROME_PATH)\n' + (last?.message || ''));
 }
 
+// Language from the text itself when nobody said (Bangla, Devanagari, Arabic script…).
+function detectLang(text = '') {
+  const t = String(text);
+  if (/[\u0980-\u09FF]/.test(t)) return 'bn';
+  if (/[\u0900-\u097F]/.test(t)) return 'hi';
+  if (/[\u0600-\u06FF]/.test(t)) return /[\u0679\u0688\u0691\u06BA\u06BE\u06C1\u06D2]/.test(t) ? 'ur' : 'ar';
+  if (/[\u0590-\u05FF]/.test(t)) return 'he';
+  if (/[\u0E00-\u0E7F]/.test(t)) return 'th';
+  if (/[\u3040-\u30FF]/.test(t)) return 'ja';
+  if (/[\uAC00-\uD7AF]/.test(t)) return 'ko';
+  if (/[\u4E00-\u9FFF]/.test(t)) return 'zh';
+  if (/[\u0400-\u04FF]/.test(t)) return 'ru';
+  if (/[\u0B80-\u0BFF]/.test(t)) return 'ta';
+  return null;
+}
+
 // Merge profile -> brand file -> card. Later wins.
 function mergeCard(raw, profile, brandFile) {
   const p = profile?.data || {};
@@ -128,7 +144,7 @@ function mergeCard(raw, profile, brandFile) {
   return {
     ...raw,
     style: raw.style || design.default_style || 'standard',
-    lang: raw.lang || p.language || 'en',
+    lang: raw.lang || detectLang(raw.headline || raw.quote) || p.language || 'en',
     brand, design,
   };
 }

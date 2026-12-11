@@ -10,7 +10,7 @@ Turns one news story into:
 1. **Photo cards**: PNG images in square, portrait, story or landscape size, in three styles (`standard`, `breaking`, `quote`)
 2. **Captions**: one per platform, in the story's language, saved to `captions.md`
 
-Each news page or channel has a saved **profile** with its brand and design. The user is asked about the design once, and every later card uses it automatically.
+Each news page or channel can save a **profile** with its brand and design. **Never make the user answer questions before their first card.** Make the card first with good defaults, then offer to personalize.
 
 All commands below run from this skill's folder (`<skill>`).
 
@@ -21,42 +21,36 @@ cd <skill> && npm install
 npx playwright install chromium   # skip if Chrome is installed; the renderer falls back to it
 ```
 
-## Step 1: Which page is this for?
+## Step 1: Which page is this for? (no questions up front)
 
 ```bash
 node scripts/profile.mjs list
 ```
 
-- **One profile saved:** use it. Say which page you're using in one line.
-- **Several saved:** if the user didn't name one, ask which page the card is for (list the names).
-- **None saved, or the user names a new page:** run **Setup** below *before* making any card.
-- If the user asks to change their design ("make it magazine style", "use a different font", "new logo"), update the profile with `profile.mjs set` and confirm what changed.
+- **The user named a page that has a profile, or only one profile exists:** use it. Say which page in one line.
+- **Several profiles and none named:** use the most recently updated one and say so in one line ("Made for Diganta 24, tell me if it's for another page"). Don't stop to ask.
+- **No profile yet, or a new page name:** **don't ask anything yet.** Make the card right away with the defaults (`classic` theme, language detected from the story, the page name on the card if the user gave one). After delivering it, add **one short line** in the user's language, for example:
+  > Send your page name and logo and I'll make every card in your page's style. Say "show themes" to see other designs.
 
-## Setup: ask about the design, then save it
+  Then stop. If the user ignores the offer, don't repeat it in this conversation.
 
-Ask these in **at most two short messages**, in the user's language. Offer choices and suggest defaults, so the user can just say "default". Use a choice/question tool if you have one.
+## Personalizing (only when the user asks or answers the offer)
 
-**Message 1: brand**
-1. Page or channel name, plus any short or English name people use for it (saved as aliases)
-2. Logo file (optional)
-3. Social handle (optional)
-4. Brand colors: main color and highlight color as hex. If the user doesn't know, read them from the logo or suggest a pair.
-5. Main language, and the platform they post most on
+Ask **only for what's missing**, and accept whatever the user gives:
 
-**Message 2: design.** First render the previews and **show the images** to the user:
+- **Logo only:** save it. The colors are read from the logo automatically, so don't ask for colors.
+- **Name and handle:** save them.
+- **"Show themes" / "change the design":** render the previews, **show the images**, and let them pick:
 
 ```bash
 node scripts/preview.mjs themes  --lang <lang> --out themes-preview.png
 node scripts/preview.mjs fonts   --lang <lang> --out fonts-preview.png
-node scripts/preview.mjs layouts --lang <lang> --theme <their theme> --out layouts-preview.png   # after they pick a theme
+node scripts/preview.mjs layouts --lang <lang> --theme <theme> --out layouts-preview.png
 ```
 
-Then ask:
-6. **Theme:** `classic`, `minimal`, `ticker` (TV news), `magazine`, `block`, `cinematic`, `glass`, `neon`
-7. **Font:** pick from the font preview, or name any font from fontsource.org (its id, e.g. `hind-siliguri`). The headline and body font can differ.
-8. **Layout:** text `start` or `center` · logo in the `footer` or at the `top` · corners `square`, `soft` or `round` · footer bar `on` or `off`
-9. **Default card style** (`breaking`, `standard`, `quote`) and sizes (`portrait`, `story`, `square`, `landscape`)
-10. **Own design?** "Do you want something none of these show? Describe it or send a sample card you like."
+The options: **theme** (`classic`, `minimal`, `ticker`, `magazine`, `block`, `cinematic`, `glass`, `neon`), **font** (from the preview, or any fontsource.org id; headline and body can differ), **layout** (text `start`/`center`, logo `footer`/`top`, corners `square`/`soft`/`round`, footer `on`/`off`), default **style** and **sizes**. Never walk through this list as a questionnaire. Offer the previews and let the user say what they want changed.
+
+After any change, re-render the last card in the new design so the user sees the result right away.
 
 ### If the user wants their own design
 
@@ -86,6 +80,8 @@ Write `profile.json` (paths are relative to this file), then save it:
   "custom_css": "custom.css"
 }
 ```
+
+Only `name` is required. Leave out `primary`/`accent` when there's a logo: they're read from it.
 
 ```bash
 node scripts/profile.mjs save profile.json
