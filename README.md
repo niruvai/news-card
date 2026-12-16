@@ -112,4 +112,4 @@ News photos are usually owned by the publisher or agency. news-card always credi
 
 ## License
 
-MIT
+**Free to use, not for sale.** You can use news-card for free, at home or at work, read and change the code, and share it for free. Bug reports, ideas and pull requests are welcome. Selling news-card, or anything built mainly on it, is not allowed without written permission from the author: that is copyright infringement and may lead to legal action. See [LICENSE](LICENSE) (MIT + Commons Clause).

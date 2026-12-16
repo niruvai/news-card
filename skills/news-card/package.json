@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Renderer for the news-card agent skill: turns a card JSON into a PNG news photo card.",
-  "license": "MIT",
+  "license": "SEE LICENSE IN ../../LICENSE",
   "dependencies": {
     "@fontsource/noto-sans": "^5.2.0",
     "@fontsource/noto-sans-arabic": "^5.2.0",
